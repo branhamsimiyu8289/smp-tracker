@@ -232,3 +232,6 @@ There is currently no automated test suite or CI workflow in the repository. Whe
 ## License
 
 No license file is currently included. Add a license before distributing or reusing this project publicly.
+
+##Auther 
+Branham Simiyu. 
