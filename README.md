@@ -1,4 +1,4 @@
-# SMP Tracker
+# The SMP Tracker
 
 A lightweight, browser-based self-mastery tracker for recording daily wellness activities and checking progress toward a 10,000-step goal.
 
