@@ -1,7 +1,7 @@
-const API_HOST = typeof window !== "undefined" && window.location.hostname
-  ? window.location.hostname
-  : "127.0.0.1";
-const API_BASE = `http://${API_HOST}:8000`;
+const API_BASE = (typeof window !== "undefined" &&
+  typeof window.SMP_API_BASE === "string")
+  ? window.SMP_API_BASE.replace(/\/$/, "")
+  : "";
 
 const submitCheckIn = async (payload) => {
   const response = await fetch(`${API_BASE}/api/checkins`, {

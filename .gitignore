@@ -13,6 +13,8 @@ venv/
 # Data files with sensitive content
 *.csv
 secrets.json
+checkins.db
+*.db
 
 # OS files
 .DS_Store
