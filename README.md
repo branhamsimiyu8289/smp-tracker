@@ -4,13 +4,17 @@ A FastAPI and browser application for recording daily wellness check-ins and eva
 
 The frontend and API are served together from one deployment. Check-ins are persisted in SQLite.
 
+## Live deployment
+
+<https://smp-tracker-ulk6.onrender.com/>
+
 ## Local development
 
 Requirements: Python 3.10 or newer.
 
 ```powershell
 py -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
@@ -26,7 +30,7 @@ API documentation is available at `/docs`. The health endpoint is `/health`.
 2. In Render, select **New > Blueprint** and choose the repository.
 3. Render will read `render.yaml`, install `requirements.txt`, start Uvicorn, and monitor `/health`.
 
-The default SQLite database is stored in `checkins.db`. Render's free filesystem is ephemeral, so records may be lost on deploy or restart. For durable storage on Render, attach a persistent disk and set:
+The default SQLite database is stored in `checkins.db`. Render's free filesystem is ephemeral, so records may be lost on deploy or restart. For durable storage on Render, attach a persistent disk and configure:
 
 ```text
 DATABASE_PATH=/var/data/checkins.db
