@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly SMP Tracker</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Arial, sans-serif;
+      --inkberry: #3b214c;
+      --inkberry-deep: #241331;
+      --peach: #ffd1b3;
+      --panel: #0f1929;
+      --panel-soft: #162338;
+      --border: #27364d;
+      --mint: #4ecca3;
+      --gold: #f5a623;
+      --coral: #ff7b72;
+      --muted: #9eb0c9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      background: var(--inkberry);
+      color: #e8edf5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    main {
+      width: min(96vw, 880px);
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--peach);
+      box-shadow: 0 18px 40px rgba(10, 6, 18, 0.35);
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .nav-link {
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: var(--inkberry);
+      background: rgba(59, 33, 76, 0.12);
+      border: 1px solid rgba(59, 33, 76, 0.25);
+    }
+
+    .nav-link.active {
+      background: var(--inkberry);
+      color: #ffffff;
+      border-color: var(--inkberry);
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: var(--inkberry-deep);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--inkberry);
+      font-size: 0.92rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--panel);
+      margin-bottom: 18px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .control-group label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: bold;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #42526b;
+      background: var(--panel-soft);
+      color: #ffffff;
+      font-size: 0.95rem;
+      min-width: 160px;
+    }
+
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: 1px solid #42526b;
+      border-radius: 8px;
+      background: var(--panel-soft);
+      color: #e8edf5;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    button.primary {
+      background: var(--mint);
+      color: #101827;
+      border-color: var(--mint);
+    }
+
+    .week-label {
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: var(--peach);
+      padding: 0 4px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card-value {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .card-sub {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      margin-top: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #1f2e45;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--mint);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .section {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--peach);
+    }
+
+    .days-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--panel-soft);
+      border: 1px solid #24344d;
+    }
+
+    .day-meta {
+      display: grid;
+      gap: 2px;
+    }
+
+    .day-name {
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .day-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .day-metrics {
+      display: grid;
+      gap: 6px;
+    }
+
+    .metrics-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #e8edf5;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .badge-hit {
+      background: rgba(78, 204, 163, 0.18);
+      color: var(--mint);
+      border: 1px solid rgba(78, 204, 163, 0.45);
+    }
+
+    .badge-miss {
+      background: rgba(245, 166, 35, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+    }
+
+    .badge-empty {
+      background: rgba(158, 176, 201, 0.12);
+      color: var(--muted);
+      border: 1px solid rgba(158, 176, 201, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid #24344d;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    tr.clickable {
+      cursor: pointer;
+    }
+
+    tr.clickable:hover {
+      background: rgba(78, 204, 163, 0.08);
+    }
+
+    .status-msg {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    .status-msg.error {
+      color: var(--coral);
+    }
+
+    @media (max-width: 640px) {
+      .day-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <a class="nav-link" href="/">Daily Check-In</a>
+      <a class="nav-link active" href="/weekly">Weekly SMP Tracker</a>
+    </nav>
+
+    <div class="header-row">
+      <div>
+        <h1>Weekly Self Mastery Tracker</h1>
+        <p class="subtitle">Track your 7-day consistency, sleep, hydration, and 10,000-step targets.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="participantSelect">Participant</label>
+        <select id="participantSelect" aria-label="Participant">
+          <option value="">No participants yet</option>
+        </select>
+      </div>
+
+      <div class="week-nav">
+        <button id="prevWeekBtn" type="button">Prev Week</button>
+        <span id="weekRangeLabel" class="week-label">Loading...</span>
+        <button id="nextWeekBtn" type="button">Next Week</button>
+        <button id="thisWeekBtn" class="primary" type="button">This Week</button>
+      </div>
+    </div>
+
+    <section class="summary-grid" aria-label="Weekly summary">
+      <div class="card">
+        <div class="card-label">Days Logged</div>
+        <div id="daysLoggedValue" class="card-value">0 / 7</div>
+        <div id="completionSub" class="card-sub">0% weekly completion</div>
+        <div class="progress-track">
+          <div id="completionBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">10K Step Goals</div>
+        <div id="goalHitsValue" class="card-value">0 / 7</div>
+        <div class="card-sub">Days hitting 10,000+ steps</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Total Weekly Steps</div>
+        <div id="totalStepsValue" class="card-value">0</div>
+        <div id="avgStepsSub" class="card-sub">0 avg steps / logged day</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Sleep &amp; Hydration</div>
+        <div id="avgSleepValue" class="card-value">0.0h</div>
+        <div id="avgWaterSub" class="card-sub">0.0 glasses / logged day</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 id="breakdownTitle">7-Day Breakdown</h2>
+      <div id="daysContainer" class="days-grid">
+        <p class="status-msg">Loading weekly activity...</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Weekly Overview (All Participants)</h2>
+      <div id="leaderboardContainer">
+        <p class="status-msg">Loading participants...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="weekly.js"></script>
+</body>
+</html>
