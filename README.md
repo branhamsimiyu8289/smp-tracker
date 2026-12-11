@@ -142,15 +142,6 @@ DATABASE_PATH=/var/data/checkins.db
 
 4. Deploy the service again and verify that the health endpoint remains available.
 
-## Deployment
-
-The repository includes `render.yaml` and `Procfile` deployment configuration.
-
-1. Push the project to GitHub.
-2. Create a new Render Blueprint.
-3. Select this repository.
-4. Allow Render to install `requirements.txt` and start Uvicorn.
-5. Configure a persistent disk if durable data storage is required.
 
 ## Project Structure
 
